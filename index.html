@@ -502,7 +502,10 @@
     { min: 10, name: '실버',      icon: '🥈', color: '#dbe4f0', pct: '상위 42% 수준' },
     { min: 18, name: '골드',      icon: '🥇', color: '#ffd166', pct: '상위 21% 수준' },
     { min: 28, name: '다이아',    icon: '💎', color: '#67e8f9', pct: '상위 7% 수준' },
-    { min: 40, name: '오로라 마스터', icon: '🌌', color: '#e879f9', pct: '상위 1% 수준' }
+    { min: 40, name: '오로라 마스터', icon: '🌌', color: '#e879f9', pct: '상위 1% 수준' },
+    { min: 60, name: '챌린저',       icon: '🚀', color: '#fb923c', pct: '상위 0.3% 수준' },
+    { min: 80, name: '그랜드마스터', icon: '👑', color: '#facc15', pct: '상위 0.1% 수준' },
+    { min: 100, name: '우주 정복자', icon: '🌠', color: '#38bdf8', pct: '전설의 0.01%' }
   ];
 
   const RIVALS = [
@@ -511,7 +514,11 @@
     { score: 18, name: '새벽 3시러' },
     { score: 25, name: '손가락 장인' },
     { score: 34, name: '탑 쌓기 신' },
-    { score: 45, name: '전설의 1%' }
+    { score: 45, name: '전설의 1%' },
+    { score: 55, name: '오로라 수호자' },
+    { score: 70, name: '궤도 탐험가' },
+    { score: 85, name: '은하 정복자' },
+    { score: 100, name: '우주 정복자 GOAL' }
   ];
 
   function getTierIndex(s) {
@@ -888,10 +895,20 @@
     scoreEl.classList.add('pop');
     setTimeout(() => scoreEl.classList.remove('pop'), 130);
 
-    // 티어 승급 / 라이벌 격파 체크
+    // 티어 승급 / 100층 클리어 / 라이벌 격파 체크
     const curTierIdx = getTierIndex(score);
     const rivalHit = RIVALS.find(r => r.score === score);
-    if (curTierIdx > lastTierIdx) {
+    if (score === 100) {
+      lastTierIdx = curTierIdx;
+      const nt = TIERS[curTierIdx];
+      updateTierPill(score, true);
+      showToast('🌠 100층 우주 정복 완료!!', nt.color);
+      spawnParticles(W / 2, H * 0.35, '#ffd166', 40);
+      spawnParticles(W * 0.25, H * 0.45, '#38bdf8', 28);
+      spawnParticles(W * 0.75, H * 0.45, '#e879f9', 28);
+      playRankUpSound();
+      setTimeout(playRankUpSound, 280);
+    } else if (curTierIdx > lastTierIdx) {
       lastTierIdx = curTierIdx;
       const nt = TIERS[curTierIdx];
       updateTierPill(score, true);
@@ -937,7 +954,11 @@
 
     newBestTag.style.display = isNew ? 'inline-block' : 'none';
     if (isNew && score >= 5) {
-      overTitle.textContent = '신기록 달성!';
+      overTitle.textContent = score >= 100 ? '우주 정복 완료!' : '신기록 달성!';
+    } else if (score >= 100) {
+      overTitle.textContent = '100층 전설!';
+    } else if (score >= 60) {
+      overTitle.textContent = '우주 진입!';
     } else if (score >= 28) {
       overTitle.textContent = '별밤 돌파!';
     } else if (score >= 10) {
@@ -1010,18 +1031,28 @@
   }
 
   function drawSky(nowSec) {
-    const p = Math.min(1, score / 45);
+    const p = Math.min(1, score / 100);
     let topC, midC, botC;
-    if (p < 0.5) {
-      const t = p / 0.5;
+    if (p < 0.25) {
+      const t = p / 0.25;
       topC = lerpRGB([74, 58, 122], [28, 30, 74], t);
       midC = lerpRGB([178, 96, 128], [62, 54, 118], t);
       botC = lerpRGB([250, 178, 132], [132, 92, 148], t);
-    } else {
-      const t = (p - 0.5) / 0.5;
+    } else if (p < 0.5) {
+      const t = (p - 0.25) / 0.25;
       topC = lerpRGB([28, 30, 74], [10, 14, 34], t);
       midC = lerpRGB([62, 54, 118], [22, 48, 86], t);
       botC = lerpRGB([132, 92, 148], [46, 122, 132], t);
+    } else if (p < 0.78) {
+      const t = (p - 0.5) / 0.28;
+      topC = lerpRGB([10, 14, 34], [6, 8, 22], t);
+      midC = lerpRGB([22, 48, 86], [28, 20, 62], t);
+      botC = lerpRGB([46, 122, 132], [72, 42, 108], t);
+    } else {
+      const t = (p - 0.78) / 0.22;
+      topC = lerpRGB([6, 8, 22], [14, 10, 38], t);
+      midC = lerpRGB([28, 20, 62], [58, 30, 92], t);
+      botC = lerpRGB([72, 42, 108], [164, 108, 62], t);
     }
     const g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, topC);
@@ -1032,10 +1063,10 @@
 
     const starAlphaBase = Math.max(0.12, Math.min(1, (score - 4) / 22));
     for (const s of stars) {
-      const twinkle = 0.65 + 0.35 * Math.sin(nowSec * 2.1 + s.tw);
+      const twinkle = 0.65 + 0.35 * Math.sin(nowSec * (score >= 60 ? 3.0 : 2.1) + s.tw);
       ctx.fillStyle = `rgba(255,255,255,${s.a * starAlphaBase * twinkle})`;
       ctx.beginPath();
-      ctx.arc(s.x * W, s.y * H * 0.72, s.r, 0, Math.PI * 2);
+      ctx.arc(s.x * W, s.y * H * (score >= 55 ? 0.92 : 0.72), s.r * (score >= 80 ? 1.25 : 1), 0, Math.PI * 2);
       ctx.fill();
     }
 
