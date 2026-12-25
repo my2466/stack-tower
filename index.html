@@ -17,8 +17,8 @@
   :root {
     --ui-ink: #ffffff;
     --ui-ink-dim: rgba(255, 255, 255, 0.78);
-    --ui-pill: rgba(20, 18, 38, 0.42);
-    --ui-card: rgba(20, 18, 38, 0.72);
+    --ui-pill: rgba(20, 18, 38, 0.44);
+    --ui-card: rgba(20, 18, 38, 0.78);
     --ui-border: rgba(255, 255, 255, 0.22);
     --accent: #ffd166;
     --accent-dark: #2b1d08;
@@ -61,7 +61,7 @@
     top: 0;
     left: 0;
     right: 0;
-    padding: calc(env(safe-area-inset-top) + 18px) 20px 0;
+    padding: calc(env(safe-area-inset-top) + 18px) 18px 0;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -78,7 +78,7 @@
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-radius: 14px;
-    padding: 8px 14px;
+    padding: 7px 12px;
     color: var(--ui-ink);
     min-width: 78px;
   }
@@ -92,13 +92,22 @@
 
   .stat-val {
     font-family: "Do Hyeon", Pretendard, sans-serif;
-    font-size: 22px;
+    font-size: 20px;
     line-height: 1.05;
+  }
+
+  .tier-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
   }
 
   #scoreBox {
     position: absolute;
-    top: calc(env(safe-area-inset-top) + 20px);
+    top: calc(env(safe-area-inset-top) + 18px);
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
@@ -108,7 +117,7 @@
 
   #score {
     font-family: "Do Hyeon", Pretendard, sans-serif;
-    font-size: clamp(54px, 14vw, 76px);
+    font-size: clamp(52px, 14vw, 74px);
     line-height: 1;
     color: #fff;
     text-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
@@ -119,11 +128,30 @@
     transform: scale(1.22);
   }
 
+  #tierPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-family: "Do Hyeon", Pretendard, sans-serif;
+    font-size: 14px;
+    color: #16132b;
+    background: #a3e635;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s cubic-bezier(0.2, 1.5, 0.4, 1), background 0.25s ease;
+  }
+
+  #tierPill.bump {
+    transform: scale(1.22);
+  }
+
   #comboBadge {
-    display: inline-block;
+    display: block;
     margin-top: 4px;
     font-family: "Do Hyeon", Pretendard, sans-serif;
-    font-size: 18px;
+    font-size: 17px;
     color: var(--accent);
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
     opacity: 0;
@@ -166,7 +194,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 24px 20px calc(env(safe-area-inset-bottom) + 40px);
+    padding: 24px 20px calc(env(safe-area-inset-bottom) + 32px);
     z-index: 10;
     pointer-events: none;
   }
@@ -176,16 +204,16 @@
   }
 
   .panel {
-    width: min(330px, 100%);
+    width: min(338px, 100%);
     background: var(--ui-card);
     border: 1px solid var(--ui-border);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-radius: 24px;
-    padding: 26px 22px 22px;
+    padding: 24px 20px 20px;
     color: #fff;
     text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
     opacity: 0;
     transform: translateY(18px) scale(0.96);
     transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.2, 1.2, 0.4, 1);
@@ -198,15 +226,15 @@
 
   .game-title {
     font-family: "Do Hyeon", Pretendard, sans-serif;
-    font-size: 40px;
+    font-size: 38px;
     line-height: 1.08;
     margin: 0 0 8px;
     letter-spacing: -0.01em;
   }
 
   .game-sub {
-    margin: 0 0 20px;
-    font-size: 15px;
+    margin: 0 0 14px;
+    font-size: 14px;
     line-height: 1.45;
     color: var(--ui-ink-dim);
   }
@@ -216,17 +244,50 @@
     background: var(--accent);
     color: var(--accent-dark);
     font-family: "Do Hyeon", Pretendard, sans-serif;
-    font-size: 16px;
+    font-size: 15px;
     padding: 4px 12px;
     border-radius: 999px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
+  }
+
+  .rank-showcase {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    padding: 11px 14px;
+    margin: 8px 0 10px;
+    text-align: left;
+  }
+
+  .rank-badge {
+    font-family: "Do Hyeon", Pretendard, sans-serif;
+    font-size: 20px;
+    line-height: 1.1;
+  }
+
+  .rank-pct {
+    font-size: 12px;
+    color: var(--ui-ink-dim);
+    margin-top: 2px;
+  }
+
+  .rank-next {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    text-align: right;
+    white-space: nowrap;
   }
 
   .result-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin: 14px 0 20px;
+    margin: 10px 0 16px;
   }
 
   .res-cell {
@@ -238,25 +299,25 @@
 
   .res-num {
     font-family: "Do Hyeon", Pretendard, sans-serif;
-    font-size: 26px;
+    font-size: 24px;
     line-height: 1.1;
   }
 
   .res-lbl {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--ui-ink-dim);
     margin-top: 2px;
   }
 
   .cta-btn {
     width: 100%;
-    height: 54px;
+    height: 52px;
     border: none;
     border-radius: 16px;
     background: var(--accent);
     color: var(--accent-dark);
     font-family: "Do Hyeon", Pretendard, sans-serif;
-    font-size: 24px;
+    font-size: 23px;
     cursor: pointer;
     box-shadow: 0 6px 0 #c9961d, 0 10px 24px rgba(0, 0, 0, 0.28);
     transition: transform 0.08s ease, box-shadow 0.08s ease;
@@ -267,15 +328,50 @@
     box-shadow: 0 2px 0 #c9961d, 0 4px 12px rgba(0, 0, 0, 0.25);
   }
 
+  .share-btn {
+    width: 100%;
+    height: 44px;
+    margin-top: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-family: Pretendard, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .share-btn:active {
+    transform: scale(0.97);
+  }
+
+  .tier-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin: 0 0 14px;
+  }
+
+  .tier-chip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+  }
+
   .hint-bar {
     position: absolute;
     bottom: calc(env(safe-area-inset-bottom) + 28px);
     left: 50%;
     transform: translateX(-50%);
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.88);
     font-size: 14px;
     font-weight: 600;
-    background: rgba(20, 18, 38, 0.35);
+    background: rgba(20, 18, 38, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.18);
     padding: 8px 16px;
     border-radius: 999px;
@@ -290,25 +386,26 @@
     opacity: 1;
   }
 
-  /* PERFECT 플래시 텍스트 */
+  /* PERFECT / 승급 / 라이벌 격파 플래시 텍스트 */
   #toast {
     position: absolute;
     left: 50%;
     top: 34%;
     transform: translate(-50%, -50%) scale(0.7);
     font-family: "Do Hyeon", Pretendard, sans-serif;
-    font-size: 32px;
+    font-size: 30px;
     color: #fff;
-    text-shadow: 0 3px 16px rgba(255, 209, 102, 0.9), 0 2px 8px rgba(0, 0, 0, 0.4);
+    text-shadow: 0 3px 16px rgba(255, 209, 102, 0.9), 0 2px 8px rgba(0, 0, 0, 0.45);
     pointer-events: none;
     z-index: 8;
     opacity: 0;
+    white-space: nowrap;
     transition: opacity 0.22s, transform 0.28s cubic-bezier(0.2, 1.5, 0.4, 1);
   }
 
   #toast.show {
     opacity: 1;
-    transform: translate(-50%, -72%) scale(1.08);
+    transform: translate(-50%, -74%) scale(1.06);
   }
 </style>
 </head>
@@ -319,13 +416,14 @@
   <div id="hud">
     <div class="stat-pill">
       <span class="stat-label">최고 기록</span>
-      <span class="stat-val" id="bestHud">0</span>
+      <span class="stat-val" id="bestHud">0층</span>
     </div>
     <button id="soundBtn" type="button" aria-label="소리 켜기 또는 끄기">🔊</button>
   </div>
 
   <div id="scoreBox">
     <div id="score">0</div>
+    <div id="tierPill">새싹 빌더</div>
     <div id="comboBadge">PERFECT x2</div>
   </div>
 
@@ -336,7 +434,15 @@
   <div id="startOverlay" class="overlay active">
     <div class="panel">
       <h1 class="game-title">한 층 더!<br>스택 타워</h1>
-      <p class="game-sub">딱 맞춰 쌓으면 <strong>PERFECT 콤보!</strong><br>3연속 성공하면 블록이 다시 넓어져요.</p>
+      <p class="game-sub">라이벌 기록을 돌파하고 티어를 올려 보세요!<br>3연속 <strong>PERFECT</strong>면 블록이 다시 넓어져요.</p>
+      <div class="tier-row">
+        <span class="tier-chip">🌱 새싹</span>
+        <span class="tier-chip">🥉 브론즈</span>
+        <span class="tier-chip">🥈 실버</span>
+        <span class="tier-chip">🥇 골드</span>
+        <span class="tier-chip">💎 다이아</span>
+        <span class="tier-chip">🌌 마스터</span>
+      </div>
       <div class="result-grid">
         <div class="res-cell">
           <div class="res-num" id="startBest">0</div>
@@ -360,7 +466,13 @@
     <div class="panel">
       <div id="newBestTag" class="new-best-tag" style="display:none;">최고 기록 경신!</div>
       <h2 class="game-title" id="overTitle">아깝다!</h2>
-      <p class="game-sub" id="overMsg">딱 한 층만 더 쌓아 볼까요?</p>
+      <div class="rank-showcase">
+        <div>
+          <div class="rank-badge" id="overRankBadge">🌱 새싹 빌더</div>
+          <div class="rank-pct" id="overRankPct">예상 상위 82% 구간</div>
+        </div>
+        <div class="rank-next" id="overRankNext">다음 티어까지 5층</div>
+      </div>
       <div class="result-grid">
         <div class="res-cell">
           <div class="res-num" id="overScore">0</div>
@@ -376,12 +488,40 @@
         </div>
       </div>
       <button class="cta-btn" id="retryBtn" type="button">바로 다시하기</button>
+      <button class="share-btn" id="shareBtn" type="button">📋 내 랭크 복사해서 댓글 인증하기</button>
     </div>
   </div>
 </div>
 
 <script>
 (() => {
+  // === 랭크(티어) & 라이벌 기준 ===
+  const TIERS = [
+    { min: 0,  name: '새싹 빌더', icon: '🌱', color: '#a3e635', pct: '시작 구간' },
+    { min: 5,  name: '브론즈',    icon: '🥉', color: '#e6a56b', pct: '상위 68% 수준' },
+    { min: 10, name: '실버',      icon: '🥈', color: '#dbe4f0', pct: '상위 42% 수준' },
+    { min: 18, name: '골드',      icon: '🥇', color: '#ffd166', pct: '상위 21% 수준' },
+    { min: 28, name: '다이아',    icon: '💎', color: '#67e8f9', pct: '상위 7% 수준' },
+    { min: 40, name: '오로라 마스터', icon: '🌌', color: '#e879f9', pct: '상위 1% 수준' }
+  ];
+
+  const RIVALS = [
+    { score: 7,  name: '동네 고수' },
+    { score: 12, name: '출근길 장인' },
+    { score: 18, name: '새벽 3시러' },
+    { score: 25, name: '손가락 장인' },
+    { score: 34, name: '탑 쌓기 신' },
+    { score: 45, name: '전설의 1%' }
+  ];
+
+  function getTierIndex(s) {
+    let idx = 0;
+    for (let i = 0; i < TIERS.length; i++) {
+      if (s >= TIERS[i].min) idx = i;
+    }
+    return idx;
+  }
+
   // === 저장 키 (항목별 분리, 탭/게임 종료 시점에만 쓰기) ===
   const KEY_BEST = 'stack_best_score';
   const KEY_PLAYS = 'stack_total_plays';
@@ -448,6 +588,12 @@
     }
   }
 
+  function playRankUpSound() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      setTimeout(() => playTone(f, 0.2, 'sine', 0.18), i * 65);
+    });
+  }
+
   function playSliceSound() {
     playTone(170, 0.18, 'sawtooth', 0.08, 70);
   }
@@ -461,11 +607,13 @@
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
   const scoreEl = document.getElementById('score');
+  const tierPill = document.getElementById('tierPill');
   const comboBadge = document.getElementById('comboBadge');
   const bestHud = document.getElementById('bestHud');
   const toastEl = document.getElementById('toast');
   const hintBar = document.getElementById('hintBar');
   const soundBtn = document.getElementById('soundBtn');
+  const shareBtn = document.getElementById('shareBtn');
 
   const startOverlay = document.getElementById('startOverlay');
   const overOverlay = document.getElementById('overOverlay');
@@ -476,18 +624,35 @@
   const overBest = document.getElementById('overBest');
   const overPlays = document.getElementById('overPlays');
   const overTitle = document.getElementById('overTitle');
-  const overMsg = document.getElementById('overMsg');
+  const overRankBadge = document.getElementById('overRankBadge');
+  const overRankPct = document.getElementById('overRankPct');
+  const overRankNext = document.getElementById('overRankNext');
   const newBestTag = document.getElementById('newBestTag');
 
   function syncStatsUI() {
-    bestHud.textContent = bestScore;
+    const bt = TIERS[getTierIndex(bestScore)];
+    bestHud.textContent = `${bestScore}층 · ${bt.icon}`;
     startBest.textContent = bestScore;
     startCombo.textContent = bestCombo;
     startPlays.textContent = totalPlays;
     overBest.textContent = bestScore;
     overPlays.textContent = totalPlays;
   }
+
+  function updateTierPill(s, bump = false) {
+    const t = TIERS[getTierIndex(s)];
+    tierPill.textContent = `${t.icon} ${t.name}`;
+    tierPill.style.background = t.color;
+    if (bump) {
+      tierPill.classList.remove('bump');
+      void tierPill.offsetWidth;
+      tierPill.classList.add('bump');
+      setTimeout(() => tierPill.classList.remove('bump'), 220);
+    }
+  }
+
   syncStatsUI();
+  updateTierPill(0);
 
   // === 캔버스 & 좌표 ===
   let W = 0, H = 0, DPR = 1;
@@ -510,7 +675,7 @@
   window.addEventListener('resize', resize);
 
   // 배경 별 (미리 생성)
-  const stars = Array.from({ length: 56 }, () => ({
+  const stars = Array.from({ length: 64 }, () => ({
     x: Math.random(),
     y: Math.random(),
     r: 0.8 + Math.random() * 1.9,
@@ -518,23 +683,18 @@
     tw: Math.random() * Math.PI * 2
   }));
 
-  // 팔레트 (따뜻한 코랄/피치 → 라벤더 → 민트 → 골드 순환)
   function blockColor(level) {
     const hue = (18 + level * 11) % 360;
     const sat = 74;
-    const topL = 70;
-    const frontL = 56;
-    const sideL = 44;
     return {
-      top: `hsl(${hue}, ${sat}%, ${topL}%)`,
-      front: `hsl(${hue}, ${sat}%, ${frontL}%)`,
-      side: `hsl(${hue}, ${sat}%, ${sideL}%)`,
-      glow: `hsla(${hue}, 90%, 78%, 0.7)`
+      top: `hsl(${hue}, ${sat}%, 70%)`,
+      front: `hsl(${hue}, ${sat}%, 56%)`,
+      side: `hsl(${hue}, ${sat}%, 44%)`
     };
   }
 
   // === 게임 상태 ===
-  let state = 'idle'; // 'idle' | 'playing' | 'gameover'
+  let state = 'idle';
   let stack = [];
   let moving = null;
   let falling = [];
@@ -542,6 +702,7 @@
   let ripples = [];
   let score = 0;
   let combo = 0;
+  let lastTierIdx = 0;
   let camY = 0;
   let targetCamY = 0;
   let shakeTime = 0;
@@ -566,9 +727,11 @@
     ripples = [];
     score = 0;
     combo = 0;
+    lastTierIdx = 0;
     camY = 0;
     targetCamY = 0;
     scoreEl.textContent = '0';
+    updateTierPill(0);
     comboBadge.classList.remove('show');
     spawnNextBlock();
   }
@@ -579,7 +742,7 @@
     moveDir = level % 2 === 0 ? -1 : 1;
     const margin = Math.max(40, (W - top.w) * 0.52);
     const startX = moveDir > 0 ? top.x - margin - top.w * 0.35 : top.x + margin + top.w * 0.35;
-    const speed = Math.min(W * 0.92, 165 + score * 9.5 + Math.floor(score / 10) * 18);
+    const speed = Math.min(W * 0.94, 165 + score * 9.5 + Math.floor(score / 10) * 18);
     moving = {
       x: Math.max(-top.w * 0.4, Math.min(W - top.w * 0.6, startX)),
       w: top.w,
@@ -594,6 +757,7 @@
     totalPlays += 1;
     saveInt(KEY_PLAYS, totalPlays);
     syncStatsUI();
+    shareBtn.textContent = '📋 내 랭크 복사해서 댓글 인증하기';
 
     state = 'playing';
     startOverlay.classList.remove('active');
@@ -602,27 +766,28 @@
     makeTowerBase();
   }
 
-  function showToast(text) {
+  function showToast(text, color = '#fff') {
     toastEl.textContent = text;
+    toastEl.style.color = color;
     toastEl.classList.remove('show');
     void toastEl.offsetWidth;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 650);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 780);
   }
 
   function spawnParticles(cx, cy, color, count = 14) {
     for (let i = 0; i < count; i++) {
       const ang = -Math.PI + Math.random() * Math.PI * 2;
-      const spd = 70 + Math.random() * 210;
+      const spd = 75 + Math.random() * 220;
       particles.push({
         x: cx,
         y: cy,
         vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 60,
+        vy: Math.sin(ang) * spd - 65,
         size: 3 + Math.random() * 5,
-        life: 0.45 + Math.random() * 0.35,
-        maxLife: 0.8,
+        life: 0.48 + Math.random() * 0.35,
+        maxLife: 0.85,
         color
       });
     }
@@ -641,7 +806,6 @@
     const diff = moving.x - prev.x;
     const absDiff = Math.abs(diff);
 
-    // 빗나감: 게임 오버
     if (absDiff >= prev.w) {
       falling.push({
         x: moving.x,
@@ -659,24 +823,19 @@
     }
 
     const perfectTol = Math.max(5, prev.w * 0.045);
+    let wasPerfect = false;
 
     if (absDiff <= perfectTol) {
-      // PERFECT!
+      wasPerfect = true;
       combo += 1;
       let newW = prev.w;
       let newX = prev.x;
-      // 3콤보 이상이면 조금씩 넓어짐!
       if (combo >= 3 && newW < BASE_W) {
         const grow = Math.min(BASE_W - newW, 14);
         newW += grow;
         newX -= grow / 2;
       }
-      stack.push({
-        x: newX,
-        w: newW,
-        level: moving.level,
-        color: moving.color
-      });
+      stack.push({ x: newX, w: newW, level: moving.level, color: moving.color });
       const py = blockScreenY(stack.length - 1) - camY;
       ripples.push({
         x: newX,
@@ -693,30 +852,16 @@
         bestCombo = combo;
         saveInt(KEY_BEST_COMBO, bestCombo);
       }
-
-      if (combo >= 3) {
-        showToast(newW > prev.w ? `PERFECT x${combo}! 확장!` : `PERFECT x${combo}!`);
-      } else {
-        showToast(combo === 2 ? 'PERFECT x2!' : 'PERFECT!');
-      }
       comboBadge.textContent = `PERFECT x${combo}`;
       comboBadge.classList.add('show');
       shakeTime = 0.09;
       shakePower = Math.min(6, 2 + combo * 0.6);
     } else {
-      // 일부 잘려 나감
       combo = 0;
       comboBadge.classList.remove('show');
       const overlapX = Math.max(prev.x, moving.x);
       const overlapW = prev.w - absDiff;
-
-      stack.push({
-        x: overlapX,
-        w: overlapW,
-        level: moving.level,
-        color: moving.color
-      });
-
+      stack.push({ x: overlapX, w: overlapW, level: moving.level, color: moving.color });
       const sliceX = diff > 0 ? overlapX + overlapW : moving.x;
       const py = blockScreenY(stack.length - 1) - camY;
       falling.push({
@@ -743,11 +888,27 @@
     scoreEl.classList.add('pop');
     setTimeout(() => scoreEl.classList.remove('pop'), 130);
 
-    // 카메라 부드럽게 상승
+    // 티어 승급 / 라이벌 격파 체크
+    const curTierIdx = getTierIndex(score);
+    const rivalHit = RIVALS.find(r => r.score === score);
+    if (curTierIdx > lastTierIdx) {
+      lastTierIdx = curTierIdx;
+      const nt = TIERS[curTierIdx];
+      updateTierPill(score, true);
+      showToast(`${nt.icon} ${nt.name} 승급!`, nt.color);
+      spawnParticles(W / 2, H * 0.42, nt.color, 28);
+      playRankUpSound();
+    } else if (rivalHit) {
+      showToast(`🔥 ${rivalHit.name} 돌파!`, '#ffd166');
+      spawnParticles(W / 2, H * 0.46, '#ffd166', 20);
+      playRankUpSound();
+    } else if (wasPerfect) {
+      showToast(combo >= 3 ? `PERFECT x${combo}!` : combo === 2 ? 'PERFECT x2!' : 'PERFECT!', '#ffd166');
+    }
+
     if (score >= 4) {
       targetCamY = (score - 3) * BLOCK_H;
     }
-
     spawnNextBlock();
   }
 
@@ -764,20 +925,25 @@
     }
     syncStatsUI();
 
+    const tIdx = getTierIndex(score);
+    const t = TIERS[tIdx];
+    const nextT = TIERS[tIdx + 1];
+
     overScore.textContent = score;
+    overRankBadge.textContent = `${t.icon} ${t.name}`;
+    overRankBadge.style.color = t.color;
+    overRankPct.textContent = t.pct;
+    overRankNext.textContent = nextT ? `${nextT.icon} ${nextT.name}까지 ${nextT.min - score}층` : '최고 티어 달성!';
+
     newBestTag.style.display = isNew ? 'inline-block' : 'none';
     if (isNew && score >= 5) {
       overTitle.textContent = '신기록 달성!';
-      overMsg.textContent = '손맛 미쳤는데요? 이 기세로 한 층 더!';
-    } else if (score >= 25) {
+    } else if (score >= 28) {
       overTitle.textContent = '별밤 돌파!';
-      overMsg.textContent = '상위권 실력이에요. 최고 기록 도전!';
     } else if (score >= 10) {
       overTitle.textContent = '아깝다!';
-      overMsg.textContent = '딱 한 층만 더 집중하면 신기록!';
     } else {
       overTitle.textContent = '워밍업 완료!';
-      overMsg.textContent = '리듬 잡혔죠? 바로 다시 쌓아 봐요!';
     }
 
     setTimeout(() => {
@@ -785,7 +951,28 @@
     }, 340);
   }
 
-  // === 입력 처리 ===
+  // === 내 랭크 인증 복사 ===
+  shareBtn.addEventListener('click', async () => {
+    const t = TIERS[getTierIndex(score)];
+    const msg = `스택 타워 ${score}층 (${t.icon} ${t.name}) 달성! 나보다 높게 쌓아 봐 👉 https://my2466.github.io/stack-tower/`;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(msg);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = msg;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      shareBtn.textContent = '✅ 복사됨! 인스타 댓글에 붙여넣으세요';
+    } catch {
+      shareBtn.textContent = '다시 눌러 복사해 주세요';
+    }
+  });
+
+  // === 입력 ===
   function handleTap(e) {
     if (e.target.closest('#soundBtn') || e.target.closest('button')) return;
     if (state === 'playing') {
@@ -815,7 +1002,7 @@
     if (soundOn) playTone(660, 0.08, 'sine', 0.14);
   });
 
-  // === 배경 그라데이션 (높이에 따라 노을 → 밤하늘 → 오로라) ===
+  // === 배경 ===
   function lerp(a, b, t) { return a + (b - a) * t; }
   function lerpRGB(c1, c2, t) {
     const k = Math.max(0, Math.min(1, t));
@@ -843,7 +1030,6 @@
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
 
-    // 별빛 (높아질수록 선명하게)
     const starAlphaBase = Math.max(0.12, Math.min(1, (score - 4) / 22));
     for (const s of stars) {
       const twinkle = 0.65 + 0.35 * Math.sin(nowSec * 2.1 + s.tw);
@@ -853,7 +1039,6 @@
       ctx.fill();
     }
 
-    // 은은한 달/태양 디스크
     const orbY = H * (0.24 + (1 - p) * 0.42);
     const orbR = Math.min(W, H) * 0.13;
     const og = ctx.createRadialGradient(W * 0.76, orbY, orbR * 0.1, W * 0.76, orbY, orbR * 1.9);
@@ -865,26 +1050,53 @@
     ctx.fill();
   }
 
-  // === 유약 블록 그리기 (입체감 + 윗면 하이라이트) ===
+  // === 라이벌 & 내 최고 기록 점선 라인 ===
+  function drawMarkers() {
+    ctx.save();
+    ctx.setLineDash([6, 6]);
+    ctx.lineWidth = 1.5;
+    ctx.font = 'bold 12px Pretendard, sans-serif';
+    ctx.textBaseline = 'bottom';
+
+    for (const r of RIVALS) {
+      const y = blockScreenY(r.score + 3) + BLOCK_H;
+      if (y < 60 || y > H - 40) continue;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+      ctx.beginPath();
+      ctx.moveTo(16, y);
+      ctx.lineTo(W - 16, y);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.textAlign = 'right';
+      ctx.fillText(`🚩 ${r.score}층 ${r.name}`, W - 18, y - 4);
+    }
+
+    if (bestScore >= 3) {
+      const by = blockScreenY(bestScore + 3) + BLOCK_H;
+      if (by >= 60 && by <= H - 40) {
+        ctx.strokeStyle = 'rgba(255, 209, 102, 0.8)';
+        ctx.beginPath();
+        ctx.moveTo(16, by);
+        ctx.lineTo(W - 16, by);
+        ctx.stroke();
+        ctx.fillStyle = '#ffd166';
+        ctx.textAlign = 'left';
+        ctx.fillText(`👑 내 최고 ${bestScore}층`, 18, by - 4);
+      }
+    }
+    ctx.restore();
+  }
+
   function drawBlock(x, y, w, h, color) {
     const lip = Math.min(7, h * 0.22);
-    // 본체 그림자/두께
     ctx.fillStyle = color.side;
     ctx.fillRect(x, y + lip, w, h - lip);
-
-    // 앞면
     ctx.fillStyle = color.front;
     ctx.fillRect(x, y + lip * 0.55, w, h - lip * 1.15);
-
-    // 윗면 유약 하이라이트
     ctx.fillStyle = color.top;
     ctx.fillRect(x, y, w, lip + 2);
-
-    // 왼쪽 엣지 빛 반사
     ctx.fillStyle = 'rgba(255,255,255,0.22)';
     ctx.fillRect(x, y, Math.min(3, w * 0.08), h - 2);
-
-    // 바닥 구분선
     ctx.fillStyle = 'rgba(0,0,0,0.16)';
     ctx.fillRect(x, y + h - 2, w, 2);
   }
@@ -895,10 +1107,8 @@
     lastTime = ts;
     const nowSec = ts / 1000;
 
-    // 카메라 보간
     camY += (targetCamY - camY) * Math.min(1, dt * 8.5);
 
-    // 화면 흔들림
     let sx = 0, sy = 0;
     if (shakeTime > 0) {
       shakeTime = Math.max(0, shakeTime - dt);
@@ -907,35 +1117,28 @@
       sy = (Math.random() - 0.5) * shakePower * k;
     }
 
-    // 이동 블록 업데이트
     if (moving && (state === 'playing' || state === 'idle')) {
       const boundPad = Math.max(12, (W - moving.w) * 0.04);
       const leftEdge = Math.min(stack[stack.length - 1].x - moving.w * 0.85, boundPad);
       const rightEdge = Math.max(stack[stack.length - 1].x + stack[stack.length - 1].w - moving.w * 0.15, W - boundPad - moving.w);
       moving.x += moveDir * moving.speed * dt;
-      if (moving.x <= leftEdge) {
-        moving.x = leftEdge;
-        moveDir = 1;
-      } else if (moving.x >= rightEdge) {
-        moving.x = rightEdge;
-        moveDir = -1;
-      }
+      if (moving.x <= leftEdge) { moving.x = leftEdge; moveDir = 1; }
+      else if (moving.x >= rightEdge) { moving.x = rightEdge; moveDir = -1; }
     }
 
-    // 그리기
     drawSky(nowSec);
 
     ctx.save();
     ctx.translate(sx, sy);
 
-    // 바닥 받침대
+    drawMarkers();
+
     const plinthY = blockScreenY(0) + BLOCK_H;
     if (plinthY < H + 80) {
       ctx.fillStyle = 'rgba(15, 12, 30, 0.35)';
       ctx.fillRect((W - BASE_W * 1.18) / 2, plinthY, BASE_W * 1.18, Math.max(40, H - plinthY + 120));
     }
 
-    // 쌓인 블록
     for (let i = 0; i < stack.length; i++) {
       const b = stack[i];
       const by = blockScreenY(i);
@@ -943,13 +1146,11 @@
       drawBlock(b.x, by, b.w, BLOCK_H, b.color);
     }
 
-    // 움직이는 블록
     if (moving && state === 'playing') {
       const my = blockScreenY(stack.length);
       drawBlock(moving.x, my, moving.w, BLOCK_H, moving.color);
     }
 
-    // PERFECT 파동
     for (let i = ripples.length - 1; i >= 0; i--) {
       const r = ripples[i];
       r.life -= dt;
@@ -963,7 +1164,6 @@
       ctx.globalAlpha = 1;
     }
 
-    // 잘려 떨어지는 조각
     for (let i = falling.length - 1; i >= 0; i--) {
       const f = falling[i];
       f.vy += 1180 * dt;
@@ -979,7 +1179,6 @@
       ctx.restore();
     }
 
-    // 파티클
     for (let i = particles.length - 1; i >= 0; i--) {
       const pt = particles[i];
       pt.life -= dt;
@@ -997,7 +1196,6 @@
     requestAnimationFrame(loop);
   }
 
-  // 시작 배경 타워 미리 세팅
   makeTowerBase();
   requestAnimationFrame(loop);
 })();
