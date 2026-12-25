@@ -495,6 +495,19 @@
 
 <script>
 (() => {
+  // === 방문자·플레이 카운터 (실패해도 게임에 영향 없음) ===
+  function trackHit(path) {
+    try {
+      fetch('https://abacus.jasoncameron.dev/hit/my2466-games/' + path, { mode: 'cors', cache: 'no-store' }).catch(() => {});
+    } catch (e) {}
+  }
+  try {
+    if (!sessionStorage.getItem('st_counted')) {
+      sessionStorage.setItem('st_counted', '1');
+      trackHit('stack-tower-visits');
+    }
+  } catch (e) {}
+
   // === 랭크(티어) & 라이벌 기준 ===
   const TIERS = [
     { min: 0,  name: '새싹 빌더', icon: '🌱', color: '#a3e635', pct: '시작 구간' },
@@ -761,6 +774,7 @@
 
   function startGame() {
     ensureAudio();
+    trackHit('stack-tower-plays');
     totalPlays += 1;
     saveInt(KEY_PLAYS, totalPlays);
     syncStatsUI();
